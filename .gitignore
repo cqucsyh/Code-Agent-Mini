@@ -1,30 +1,22 @@
+.env
 .venv/
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
+*.so
+*.egg-info/
+dist/
+build/
+.cache/
 .pytest_cache/
 .mypy_cache/
-.ruff_cache/
+.coverage
+htmlcov/
 
-# secrets
-.env
-
-# uploads / runtime artifacts
-uploads/
-
-# build artifacts
 cpp_gateway/build/
 cpp_rate_limiter/build/
-**/CMakeFiles/
-**/CMakeCache.txt
-**/cmake_install.cmake
-**/Makefile
 
-# editors
-.vscode/
-.idea/
+uploads/
+
 .DS_Store
-
-# docker
-**/.dockerignore
