@@ -1,0 +1,10 @@
+{
+  "provider": "openai_compatible",
+  "model": "gpt-4o-mini",
+  "base_url": "https://api.openai.com/v1",
+  "temperature": 0.2,
+  "max_steps": 30,
+  "planner_enabled": true,
+  "context_compress_every": 5,
+  "context_keep_last": 3
+}

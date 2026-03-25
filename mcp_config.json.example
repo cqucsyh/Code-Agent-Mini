@@ -1,0 +1,9 @@
+{
+  "servers": [
+    {
+      "name": "example",
+      "command": ["python", "-m", "some_mcp_server"],
+      "env": {}
+    }
+  ]
+}

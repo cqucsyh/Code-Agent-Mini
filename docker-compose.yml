@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  cpp-rate-limiter:
+    build:
+      context: ./cpp_rate_limiter
+    environment:
+      RATE_LIMIT_PORT: "8081"
+      RATE_LIMIT_RPS: "5"
+      RATE_LIMIT_BURST: "10"
+      RATE_LIMIT_THREADS: "8"
+
+  worker:
+    build:
+      context: .
+    env_file:
+      - .env
+    environment:
+      WORKER_HOST: "0.0.0.0"
+      WORKER_PORT: "8001"
+    command: ["uvicorn", "worker:app", "--host", "0.0.0.0", "--port", "8001"]
+
+  gateway:
+    build:
+      context: ./cpp_gateway
+    environment:
+      GATEWAY_PORT: "9000"
+      WORKER_URL: "http://worker:8001"
+      RATE_LIMITER_URL: "http://cpp-rate-limiter:8081"
+      GATEWAY_HTTP_TIMEOUT_MS: "30000"
+    ports:
+      - "9001:9000"
+    depends_on:
+      - cpp-rate-limiter
+      - worker
